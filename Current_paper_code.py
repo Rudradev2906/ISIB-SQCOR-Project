@@ -179,4 +179,32 @@ def train_LSTM(net, X_train, y_train, X_val, y_val):
                 val_loss = criterion(net(X_val), y_val)
             print(f"Epoch {epoch:4d} | Train loss: {loss.item(): .5f} | Val loss: {val_loss.item(): .5f}")
 
+def fit_LSTM(name, series, train_end, val_end):
+    torch.manual_seed(SEED)
+    train, val = series[:train_end], series[train_end:val_end]
+    scaler = MinMax.fit(train)
+    X_train, y_train = make_windows(scaler.transform(train), WINDOW)
+    X_val, y_val = make_windows(scaler.transform(val), WINDOW)
+
+    print(f"\n=== Training LSTM: {name} ===")
+    net = LSTMRegressor().to(DEVICE)
+    train_lstm(net, X_train, y_train, X_val, y_val)
+    return net, scaler
+
+def predict_full(net,scaler, series):
+    X, _ = make_windows(scaler.transform(series), WINDOW)
+    net.eval()
+    with torch.no_grad():
+        pred_scaled = net(X).cpu().numpy()
+    return scaler.inverse(pred_scaled)
+
+def accuracy_table(actual, preds):
+    rows = {}
+    for label, p in preds.items():
+        rows[label] = {"RMSE": rmse(actual, p), "MAE": float(np.mean(np.abs(actual - p)))}
+    table = pd.DataFrame(rows).T
+    table["RMSE vs ARIMA (%)"] = (table["RMSE"]/table.loc["ARIMA only", "RMSE"] - 1) * 100
+    return table
+
+
 
