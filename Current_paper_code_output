@@ -1,0 +1,215 @@
+==========================================================================================
+SCENARIO: CSV data (normal)
+Specification limits: LSL=80, USL=90, target=85
+==========================================================================================
+Length of time series: 200
+
+--- Series x ---
+ACF: [ 1.          0.82299537  0.71523823  0.61908078  0.55660824  0.49707772
+  0.42647015  0.4020064   0.34231588  0.33096057  0.25503791  0.17754344
+  0.14082258  0.12141802  0.12648754  0.08407598  0.02381265 -0.04276564
+ -0.09963171 -0.12440072 -0.17310535 -0.21345841 -0.22528796 -0.22344857]
+mean: 85.200987
+sd: 0.911470
+Cp: 1.828548
+Cpk: 1.755045
+Cpm: 1.785650
+X_0.135%: 82.974404
+median: 85.245000
+X_99.865%: 87.438793
+Cnp: 2.239948
+Cnpk: 2.167479
+
+--- Fitted AR series ---
+ACF: [ 1.          0.82693648  0.71490325  0.62053287  0.56007567  0.49911935
+  0.43744917  0.40420662  0.34408314  0.33407483  0.25385927  0.18006983
+  0.14524656  0.13199071  0.13442511  0.08598639  0.02106273 -0.05167151
+ -0.10258517 -0.13037049 -0.17800023 -0.21346854 -0.23279282 -0.22674929]
+mean: 85.198408
+sd: 0.754698
+Cp: 2.208389
+Cpk: 2.120756
+Cpm: 2.135814
+X_0.135%: 83.344904
+median: 85.237664
+X_99.865%: 87.075521
+Cnp: 2.680522
+Cnpk: 2.591245
+
+Device: cuda
+Train: 140 | Val: 30 | Test: 30
+
+=== Training LSTM: AR residuals (hybrid) ===
+Epoch   50 | Train loss: 0.03536 | Val loss: 0.03474
+Epoch  100 | Train loss: 0.03451 | Val loss: 0.03514
+Epoch  150 | Train loss: 0.03449 | Val loss: 0.03518
+Epoch  200 | Train loss: 0.03446 | Val loss: 0.03519
+Epoch  250 | Train loss: 0.03442 | Val loss: 0.03521
+Epoch  300 | Train loss: 0.03436 | Val loss: 0.03525
+Epoch  350 | Train loss: 0.03425 | Val loss: 0.03534
+Epoch  400 | Train loss: 0.03399 | Val loss: 0.03559
+Epoch  450 | Train loss: 0.03339 | Val loss: 0.03647
+Epoch  500 | Train loss: 0.03310 | Val loss: 0.03660
+
+=== Training LSTM: original series (LSTM only) ===
+Epoch   50 | Train loss: 0.03949 | Val loss: 0.01522
+Epoch  100 | Train loss: 0.01463 | Val loss: 0.01963
+Epoch  150 | Train loss: 0.01244 | Val loss: 0.01703
+Epoch  200 | Train loss: 0.01199 | Val loss: 0.01471
+Epoch  250 | Train loss: 0.01158 | Val loss: 0.01356
+Epoch  300 | Train loss: 0.01105 | Val loss: 0.01301
+Epoch  350 | Train loss: 0.01087 | Val loss: 0.01349
+Epoch  400 | Train loss: 0.01077 | Val loss: 0.01369
+Epoch  450 | Train loss: 0.01068 | Val loss: 0.01351
+Epoch  500 | Train loss: 0.01059 | Val loss: 0.01357
+
+Out-of-sample RMSE/MAE on the test segment (30 points):
+               RMSE      MAE  RMSE vs ARIMA (%)
+ARIMA only 0.531269 0.432660           0.000000
+LSTM only  0.567646 0.445043           6.847063
+AR + LSTM  0.524087 0.434694          -1.351840
+
+Evaluation set 'all': 190 points (time 11 to 200)
+
+One-step-ahead accuracy on the 190 evaluated points:
+               RMSE      MAE  RMSE vs ARIMA (%)
+ARIMA only 0.506383 0.398255           0.000000
+LSTM only  0.495540 0.393230          -2.141088
+AR + LSTM  0.500531 0.396297          -1.155593
+
+Moment-based capability (USL=90, LSL=80, T=85);
+                                 mean       sd       Cp      Cpk      Cpm
+Actual (full series, n=200) 85.200987 0.911470 1.828548 1.755045 1.785650
+Actual (evaluated 190 pts)  85.197341 0.915038 1.821417 1.749529 1.780482
+ARIMA only                  85.202086 0.763917 2.181738 2.093558 2.109184
+LSTM only                   85.218536 0.802220 2.077567 1.986762 2.004521
+AR + LSTM                   85.167316 0.803718 2.073697 2.004304 2.030172
+
+Percentile-based capability (Cnp, Cnpk);
+                             X_0.135%    median  X_99.865%      Cnp     Cnpk
+Actual (full series, n=200) 82.974404 85.245000  87.438793 2.239948 2.167479
+Actual (evaluated 190 pts)  82.974057 85.245000  87.442834 2.237749 2.163494
+ARIMA only                  83.344614 85.242302  87.078897 2.677890 2.590499
+LSTM only                   83.420837 85.338074  86.840244 2.924483 2.784253
+AR + LSTM                   83.317108 85.235452  87.135387 2.618981 2.507742
+KS test (mean/sd estimated from data):  D = 0.0528, p = 0.6445
+Lilliefors-corrected KS test:           D = 0.0528, p = 0.2424
+
+
+==========================================================================================
+SCENARIO: Simulated AR(1), exponential innovations (non-normal)
+Specification limits: LSL=4.5, USL=5.5, target=None
+Simulation: {'T': 1000, 'C': 0.5, 'phi': 0.7, 'lam': 1.0, 'x0': 10.0, 'seed': 42}
+==========================================================================================
+Length of time series: 1000
+
+--- Series x ---
+ACF: [ 1.          0.70339654  0.499081    0.32459659  0.2146434   0.15855148
+  0.11686899  0.08361484  0.05811729  0.05272713  0.01952327 -0.02196512
+ -0.05144172 -0.05000768 -0.05138505 -0.05174557 -0.0293865  -0.03548118
+ -0.05522737 -0.06691189 -0.05039556 -0.04367952 -0.00794402  0.0181055
+  0.02535688  0.0404685   0.05974016  0.02516695 -0.0089271  -0.0167289
+ -0.02700696]
+mean: 5.058697
+sd: 1.461092
+Cp: 0.114070
+Cpk: 0.100679
+X_0.135%: 2.584385
+median: 4.905352
+X_99.865%: 10.389462
+Cnp: 0.128122
+Cnpk: 0.108431
+
+--- Fitted AR series ---
+ACF: [ 1.          0.7031789   0.49883134  0.32461114  0.21478472  0.15847273
+  0.11689763  0.08360125  0.05820401  0.05274431  0.01939832 -0.02240768
+ -0.0514584  -0.05020938 -0.05148249 -0.05206279 -0.02924692 -0.03536567
+ -0.05533002 -0.06667649 -0.05026132 -0.04368346 -0.007988    0.01802864
+  0.02509975  0.04005838  0.05973258  0.02499871 -0.00862547 -0.01646097
+ -0.02675795]
+mean: 5.062201
+sd: 1.038633
+Cp: 0.160467
+Cpk: 0.140505
+X_0.135%: 3.303532
+median: 4.953488
+X_99.865%: 8.852097
+Cnp: 0.180227
+Cnpk: 0.140181
+
+Device: cuda
+Train: 700 | Val: 150 | Test: 150
+
+=== Training LSTM: AR residuals (hybrid) ===
+Epoch   50 | Train loss: 0.02584 | Val loss: 0.03239
+Epoch  100 | Train loss: 0.02581 | Val loss: 0.03230
+Epoch  150 | Train loss: 0.02580 | Val loss: 0.03231
+Epoch  200 | Train loss: 0.02580 | Val loss: 0.03230
+Epoch  250 | Train loss: 0.02580 | Val loss: 0.03230
+Epoch  300 | Train loss: 0.02580 | Val loss: 0.03230
+Epoch  350 | Train loss: 0.02580 | Val loss: 0.03230
+Epoch  400 | Train loss: 0.02580 | Val loss: 0.03230
+Epoch  450 | Train loss: 0.02580 | Val loss: 0.03230
+Epoch  500 | Train loss: 0.02580 | Val loss: 0.03230
+
+=== Training LSTM: original series (LSTM only) ===
+Epoch   50 | Train loss: 0.03301 | Val loss: 0.04693
+Epoch  100 | Train loss: 0.02538 | Val loss: 0.03436
+Epoch  150 | Train loss: 0.01768 | Val loss: 0.02248
+Epoch  200 | Train loss: 0.01738 | Val loss: 0.02276
+Epoch  250 | Train loss: 0.01730 | Val loss: 0.02268
+Epoch  300 | Train loss: 0.01726 | Val loss: 0.02267
+Epoch  350 | Train loss: 0.01723 | Val loss: 0.02261
+Epoch  400 | Train loss: 0.01721 | Val loss: 0.02266
+Epoch  450 | Train loss: 0.01716 | Val loss: 0.02254
+Epoch  500 | Train loss: 0.01711 | Val loss: 0.02250
+
+Out-of-sample RMSE/MAE on the test segment (150 points):
+               RMSE      MAE  RMSE vs ARIMA (%)
+ARIMA only 0.973793 0.747816           0.000000
+LSTM only  0.990448 0.752319           1.710268
+AR + LSTM  0.973461 0.745945          -0.034162
+
+Evaluation set 'all': 990 points (time 11 to 1000)
+
+One-step-ahead accuracy on the 990 evaluated points:
+               RMSE      MAE  RMSE vs ARIMA (%)
+ARIMA only 1.026242 0.759091           0.000000
+LSTM only  1.019633 0.747954          -0.643998
+AR + LSTM  1.026132 0.757621          -0.010736
+
+Moment-based capability (USL=5.5, LSL=4.5, T=None);
+                                 mean       sd       Cp      Cpk
+TRUE (population)            5.000000 1.400280 0.119024 0.119024
+Actual (full series, n=1000) 5.058697 1.461092 0.114070 0.100679
+Actual (evaluated 990 pts)   5.033677 1.437201 0.115966 0.108155
+ARIMA only                   5.044968 1.021807 0.163110 0.148440
+LSTM only                    5.036949 1.030726 0.161698 0.149749
+AR + LSTM                    5.039727 1.020619 0.163300 0.150325
+
+Percentile-based capability (Cnp, Cnpk);
+                              X_0.135%   median  X_99.865%      Cnp     Cnpk
+TRUE (population)             2.485233 4.762003  11.372068 0.112526 0.111647
+Actual (full series, n=1000)  2.584385 4.905352  10.389462 0.128122 0.108431
+Actual (evaluated 990 pts)    2.584361 4.895592  10.396113 0.128012 0.109882
+ARIMA only                    3.303515 4.946550   8.856825 0.180073 0.141537
+LSTM only                     3.159140 4.963356   8.647123 0.182216 0.145678
+AR + LSTM                     3.299824 4.941535   8.842495 0.180418 0.143161
+KS test (mean/sd estimated from data):  D = 0.0667, p = 0.0003
+Lilliefors-corrected KS test:           D = 0.0667, p = 0.0010
+
+
+SUMMARY (Cp, Cpk moment-based | Cnp, Cnpk percentile-based). 
+                                                         Cp      Cpk      Cnp     Cnpk
+scenario                                                                              
+csv_normal            Actual (full series, n=200)  1.828548 1.755045 2.239948 2.167479
+                      Actual (evaluated 190 pts)   1.821417 1.749529 2.237749 2.163494
+                      ARIMA only                   2.181738 2.093558 2.677890 2.590499
+                      LSTM only                    2.077567 1.986762 2.924483 2.784253
+                      AR + LSTM                    2.073697 2.004304 2.618981 2.507742
+simulated_exponential TRUE (population)            0.119024 0.119024 0.112526 0.111647
+                      Actual (full series, n=1000) 0.114070 0.100679 0.128122 0.108431
+                      Actual (evaluated 990 pts)   0.115966 0.108155 0.128012 0.109882
+                      ARIMA only                   0.163110 0.148440 0.180073 0.141537
+                      LSTM only                    0.161698 0.149749 0.182216 0.145678
+                      AR + LSTM                    0.163300 0.150325 0.180418 0.143161
