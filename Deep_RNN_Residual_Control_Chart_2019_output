@@ -1,0 +1,159 @@
+profile=paper device=cuda settings={'n_sims': 1000, 'max_rl': 3000, 'epochs': 3000, 'patience': 60, 'calib_runs': 300, 'calib_len': 1500, 'phis': [0.0, 0.25, 0.5, 0.75, 0.95], 'windows': [8, 12, 16, 20, 24]}
+[Table 2]
+  Phi = 0.0
+    trained n=24: 63 epochs, train MSE 0.02573, best val MSE 0.02816 (10s)
+    delta=0.0: ARL 380.32  SRL 371.81
+    delta=0.5: ARL 355.23  SRL 346.60
+    delta=1.0: ARL 251.95  SRL 292.99
+    delta=2.0: ARL 36.95  SRL 83.98
+    delta=3.0: ARL 2.27  SRL 2.55
+  Phi = 0.25
+    trained n=24: 71 epochs, train MSE 0.02283, best val MSE 0.03095 (12s)
+    delta=0.0: ARL 372.26  SRL 371.35
+    delta=0.5: ARL 232.21  SRL 229.23
+    delta=1.0: ARL 64.90  SRL 70.39
+    delta=2.0: ARL 5.99  SRL 7.03
+    delta=3.0: ARL 1.81  SRL 1.13
+  Phi = 0.5
+    trained n=24: 82 epochs, train MSE 0.02006, best val MSE 0.03670 (13s)
+    delta=0.0: ARL 392.19  SRL 404.00
+    delta=0.5: ARL 136.10  SRL 134.55
+    delta=1.0: ARL 29.26  SRL 30.27
+    delta=2.0: ARL 3.67  SRL 2.96
+    delta=3.0: ARL 1.52  SRL 0.84
+  Phi = 0.75
+    trained n=24: 95 epochs, train MSE 0.01322, best val MSE 0.01680 (15s)
+    delta=0.0: ARL 365.89  SRL 370.85
+    delta=0.5: ARL 118.68  SRL 129.85
+    delta=1.0: ARL 14.86  SRL 15.80
+    delta=2.0: ARL 2.01  SRL 1.31
+    delta=3.0: ARL 1.10  SRL 0.33
+  Phi = 0.95
+    trained n=24: 125 epochs, train MSE 0.00365, best val MSE 0.00450 (20s)
+    delta=0.0: ARL 388.99  SRL 392.98
+    delta=0.5: ARL 7.47  SRL 4.75
+    delta=1.0: ARL 1.78  SRL 1.01
+    delta=2.0: ARL 1.00  SRL 0.03
+    delta=3.0: ARL 1.00  SRL 0.00
+
+Table 2 (RNN): ARL, SRL and threshold
+ Phi  delta    ARL    SRL Threshold  ARL (paper)  SRL (paper) Threshold (paper)
+0.00    0.0 380.32 371.81     0.538       372.33      168.440             0.523
+0.00    0.5 355.23 346.60                  31.73       19.499                  
+0.00    1.0 251.95 292.99                  10.86        8.314                  
+0.00    2.0  36.95  83.98                   1.23        0.621                  
+0.00    3.0   2.27   2.55                   1.00        0.032                  
+0.25    0.0 372.26 371.35     0.543       369.78      168.620              0.48
+0.25    0.5 232.21 229.23                  30.83       24.840                  
+0.25    1.0  64.90  70.39                   5.29        5.540                  
+0.25    2.0   5.99   7.03                   1.16        0.480                  
+0.25    3.0   1.81   1.13                   1.00        0.030                  
+0.50    0.0 392.19 404.00     0.538       371.74      169.000             0.387
+0.50    0.5 136.10 134.55                  30.25       22.160                  
+0.50    1.0  29.26  30.27                   7.36        6.090                  
+0.50    2.0   3.68   2.96                   1.15        0.610                  
+0.50    3.0   1.52   0.84                   1.00        0.030                  
+0.75    0.0 365.89 370.85     0.393       371.75      167.270             0.241
+0.75    0.5 118.68 129.85                 112.60       52.530                  
+0.75    1.0  14.86  15.80                  33.98       34.340                  
+0.75    2.0   2.01   1.31                   1.24        1.850                  
+0.75    3.0   1.10   0.33                   1.00        0.000                  
+0.95    0.0 388.98 392.98     0.199       372.38      169.500             0.125
+0.95    0.5   7.47   4.75                 129.19       47.840                  
+0.95    1.0   1.78   1.01                  73.58       64.460                  
+0.95    2.0   1.00   0.03                   4.41       20.540                  
+0.95    3.0   1.00   0.00                   1.01        0.350                  
+
+[Table 3]
+  Phi = 0.475
+    trained n=24: 106 epochs, train MSE 0.01723, best val MSE 0.02307 (17s)
+    delta=0.0: ARL 392.36  SRL 390.79
+    delta=0.5: ARL 152.39  SRL 145.79
+    delta=1.0: ARL 36.98  SRL 33.93
+    delta=2.0: ARL 6.60  SRL 5.77
+    delta=3.0: ARL 1.79  SRL 1.53
+
+Table 3 (RNN column, Phi = 0.475; Phi = 0 and 0.95 are in Table 2)
+  Phi  delta    ARL    SRL Threshold  ARL (paper) SRL (paper) Threshold (paper)
+0.475    0.0 392.36 390.79     0.447       371.76                          0.51
+0.475    0.5 152.39 145.79                  55.09                              
+0.475    1.0  36.98  33.93                  12.88                              
+0.475    2.0   6.60   5.77                   1.98                              
+0.475    3.0   1.79   1.53                   1.02                              
+
+[Tables 4/5, Figs 7/8: papermaking]
+  papermaking: window 8
+    trained n=8: 117 epochs, train MSE 0.00825, best val MSE 0.00849 (19s)
+  papermaking: window 12
+    trained n=12: 122 epochs, train MSE 0.00596, best val MSE 0.00872 (19s)
+  papermaking: window 16
+    trained n=16: 145 epochs, train MSE 0.00711, best val MSE 0.01055 (23s)
+  papermaking: window 20
+    trained n=20: 140 epochs, train MSE 0.00575, best val MSE 0.00623 (22s)
+  papermaking: window 24
+    trained n=24: 109 epochs, train MSE 0.00512, best val MSE 0.00712 (18s)
+
+Table 4 (our): ARL of the RNN chart for different window sizes, papermaking
+             0.5 sigma  1.0 sigma  1.5 sigma  2.0 sigma  2.5 sigma  3.0 sigma  0.0 (in-control)  Threshold
+Window size                                                                                               
+8               12.288      3.302      1.456      1.061      1.005      1.000           374.499      0.290
+12              14.390      3.410      1.522      1.078      1.005      1.000           358.973      0.268
+16              14.389      3.981      1.618      1.129      1.010      1.000           350.337      0.317
+20              16.566      4.451      1.654      1.087      1.006      1.001           366.355      0.248
+24              16.399      3.975      1.562      1.087      1.007      1.000           369.647      0.245
+
+Table 4 (paper)
+             0.5 sigma  1.0 sigma  1.5 sigma  2.0 sigma  2.5 sigma  3.0 sigma  0.0 (in-control)  Threshold
+Window size                                                                                               
+8              135.089    111.847     58.596      7.317      1.813      1.000           371.993     0.1610
+12             134.212    107.653     58.140     13.299      1.870      1.000           371.914     0.1490
+16             128.775    105.790     56.455     13.556      2.093      1.056           371.336     0.1665
+20             127.680    101.770     54.544     15.407      2.178      1.125           369.982     0.1910
+24             123.351     98.258     39.567     14.269      2.877      1.150           372.247     0.1760
+
+[Tables 4/5, Figs 7/8: viscosity]
+  viscosity: window 8
+    trained n=8: 115 epochs, train MSE 0.00914, best val MSE 0.00936 (18s)
+  viscosity: window 12
+    trained n=12: 113 epochs, train MSE 0.00589, best val MSE 0.01086 (18s)
+  viscosity: window 16
+    trained n=16: 106 epochs, train MSE 0.00870, best val MSE 0.01337 (17s)
+  viscosity: window 20
+    trained n=20: 134 epochs, train MSE 0.00676, best val MSE 0.00713 (21s)
+  viscosity: window 24
+    trained n=24: 103 epochs, train MSE 0.00608, best val MSE 0.00796 (17s)
+
+Table 5 (our): ARL of the RNN chart for different window sizes, viscosity
+             0.5 sigma  1.0 sigma  1.5 sigma  2.0 sigma  2.5 sigma  3.0 sigma  0.0 (in-control)  Threshold
+Window size                                                                                               
+8               18.154      4.467      1.897      1.212      1.024      1.005           373.913      0.304
+12              27.203      4.588      1.954      1.235      1.031      1.005           351.431      0.297
+16              16.855      5.075      2.109      1.295      1.056      1.006           346.435      0.355
+20              23.477      6.206      2.295      1.240      1.033      1.001           357.801      0.265
+24              24.508      5.882      2.122      1.259      1.039      1.002           373.914      0.259
+
+Table 5 (paper)
+             0.5 sigma  1.0 sigma  1.5 sigma  2.0 sigma  2.5 sigma  3.0 sigma  0.0 (in-control)  Threshold
+Window size                                                                                               
+8              138.673    128.732     69.831     26.292      6.245      1.328           369.528     0.1870
+12             136.271    120.075     78.042     31.564      6.326      1.367           370.813     0.1874
+16             135.063    119.181     94.637     38.525      6.539      1.426           369.790     0.2100
+20             128.097    115.909     79.621     32.064      8.577      1.656           371.530     0.1965
+24             127.929    113.067     79.780     33.275     10.877      2.050           370.245     0.1959
+
+[Figs 15/16 and fitting error]
+  papermaking, shift 1.0 sigma: first alarm at window 47 (shifted window 47)
+  papermaking, shift 2.0 sigma: first alarm at window 47 (shifted window 47)
+  viscosity, shift 1.0 sigma: first alarm at window 51 (shifted window 47)
+  viscosity, shift 2.0 sigma: first alarm at window 47 (shifted window 47)
+
+Sec. 4.6.1 fitting error (RNN)
+       case  sum|err| train  sum|err| fresh  paper (RNN)
+papermaking       30.026199       31.635300      17.5492
+  viscosity       31.819099       33.554901      14.6396
+
+[Sunspot]
+    trained n=12: 284 epochs, train MSE 0.00001, best val MSE 0.00001 (9s)
+  Sunspot test sum|error| (RNN): ours 11.2554 | paper 5.7715
+done in 395s; files in ./results/
+
