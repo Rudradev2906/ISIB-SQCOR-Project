@@ -1,0 +1,5 @@
+Series,sigma,SW p,Rule,Cp,Cpk,Cpm,Cpmk,Cp(q),Cpk(q)
+Actual (Z),48.646,0.0,percentile,,,,,0.805,0.702
+AR,19.893,0.016,percentile,,,,,1.346,1.214
+AR-RNN,18.714,0.0,percentile,,,,,1.487,1.232
+AR-LSTM,18.356,0.0,percentile,,,,,1.454,1.148

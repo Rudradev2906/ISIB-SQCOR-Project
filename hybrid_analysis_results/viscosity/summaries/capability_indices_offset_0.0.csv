@@ -1,0 +1,5 @@
+Series,sigma,SW p,Rule,Cp,Cpk,Cpm,Cpmk,Cp(q),Cpk(q)
+Actual (Z),0.441,0.155,normal,1.285,1.274,1.284,1.273,,
+AR,0.311,0.742,normal,1.82,1.804,1.818,1.803,,
+AR-RNN,0.311,0.742,normal,1.82,1.804,1.818,1.803,,
+AR-LSTM,0.311,0.742,normal,1.82,1.804,1.818,1.803,,
